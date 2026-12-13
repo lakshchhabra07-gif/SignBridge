@@ -1,0 +1,276 @@
+/* ============================================
+   SignBridge — Global Styles & Design Tokens
+   ============================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Design Tokens
+   ============================================ */
+:root {
+  /* Surfaces */
+  --background: 250 250 252;
+  --foreground: 22 22 28;
+  --card: 255 255 255;
+  --muted: 245 245 244;
+  --muted-foreground: 107 112 118;
+  --border: 232 232 230;
+
+  /* SignBridge brand — warm coral + teal accent + soft gold */
+  --brand: 197 68 39;
+  --brand-deep: 165 51 27;
+  --brand-on-accent: 255 255 255;
+  --brand-soft: 253 236 227;
+  --brand-lighter: 253 246 240;
+  --teal: 45 212 191;
+  --teal-soft: 213 243 238;
+  --gold: 245 158 11;
+  --gold-soft: 253 230 138;
+}
+
+.dark {
+  --background: 11 15 20;
+  --foreground: 242 244 247;
+  --card: 21 27 37;
+  --muted: 33 40 56;
+  --muted-foreground: 147 156 171;
+  --border: 35 43 56;
+
+  --brand: 255 138 97;
+  --brand-deep: 255 158 122;
+  --brand-on-accent: 32 17 10;
+  --brand-soft: 60 30 22;
+  --brand-lighter: 40 20 15;
+  --teal: 45 212 191;
+  --teal-soft: 22 50 47;
+  --gold: 251 191 36;
+  --gold-soft: 50 38 15;
+}
+
+/* Keep labels readable on the coral action surfaces in both themes. */
+.dark .text-white.bg-brand,
+.dark .text-white.from-brand {
+  color: rgb(var(--brand-on-accent));
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Refined focus ring */
+  *:focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* Selection color */
+  ::selection {
+    background: rgb(var(--brand-soft));
+    color: rgb(var(--brand-deep));
+  }
+}
+
+/* ============================================
+   Custom scrollbar — premium feel
+   ============================================ */
+.sb-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.sb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sb-scroll::-webkit-scrollbar-thumb {
+  background: rgba(107, 112, 118, 0.25);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.sb-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--brand));
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+/* Glass morphism */
+.sb-glass {
+  background: rgba(var(--background) / 0.7);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+}
+
+.sb-glass-card {
+  background: rgba(var(--card) / 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Animated gradient text */
+.sb-text-gradient {
+  background: linear-gradient(
+    100deg,
+    rgb(var(--brand)) 0%,
+    rgb(var(--gold)) 50%,
+    rgb(var(--teal)) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sb-gradient 8s ease infinite;
+}
+
+.sb-text-gradient-static {
+  background: linear-gradient(100deg, rgb(var(--brand)) 0%, rgb(var(--teal)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle grid background pattern */
+.sb-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(var(--border)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border)) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+}
+
+/* Soft, theme-aware ambient light and slow-moving particles for the homepage hero. */
+.sb-hero-ambient::before,
+.sb-hero-ambient::after {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+}
+
+.sb-hero-ambient::before {
+  background:
+    radial-gradient(ellipse at 18% 28%, rgb(var(--brand) / 0.2), transparent 32%),
+    radial-gradient(ellipse at 78% 68%, rgb(var(--teal) / 0.16), transparent 34%),
+    radial-gradient(ellipse at 53% 8%, rgb(var(--gold) / 0.08), transparent 27%);
+  filter: blur(34px);
+  animation: sb-hero-glow-drift 32s ease-in-out infinite alternate;
+}
+
+.sb-hero-ambient::after {
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgb(var(--brand) / 0.22) 0 1px, transparent 2px),
+    radial-gradient(circle, rgb(var(--teal) / 0.2) 0 1px, transparent 2px),
+    radial-gradient(circle, rgb(var(--gold) / 0.17) 0 1px, transparent 2px);
+  background-position: 12% 25%, 76% 34%, 57% 77%;
+  background-size: 190px 190px, 230px 230px, 270px 270px;
+  opacity: 0.36;
+  animation: sb-hero-particle-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes sb-hero-glow-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  to { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
+}
+
+@keyframes sb-hero-particle-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0.8%, -0.8%, 0); }
+}
+
+/* Premium hover lift for cards */
+.sb-hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sb-hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Camera flip (mirror) */
+.sb-mirror {
+  transform: scaleX(-1);
+}
+
+/* Status dot indicator */
+.sb-status-dot {
+  position: relative;
+}
+.sb-status-dot::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.3;
+  animation: sb-pulse 2s infinite;
+}
+
+/* Noise texture overlay for premium feel */
+.sb-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Keyframe animations (also referenced in tailwind.config.js) */
+@keyframes sb-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes sb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes sb-float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-2deg); }
+}
+
+@keyframes sb-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes sb-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes sb-scale-in {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sb-slide-up {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .sb-hero-ambient::before,
+  .sb-hero-ambient::after { animation: none !important; }
+}

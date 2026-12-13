@@ -1,0 +1,39 @@
+{
+  "name": "signbridge",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "SignBridge — Real-Time Sign Language Translator (React + Vite)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "backend:install": "npm install --prefix backend",
+    "backend:migrate": "npm run migrate --prefix backend",
+    "backend:migrate-vocabulary": "npm run migrate:vocabulary --prefix backend",
+    "backend:seed": "npm run seed --prefix backend",
+    "backend:seed-vocabulary": "npm run seed:vocabulary --prefix backend",
+    "backend:dev": "npm run dev --prefix backend",
+    "backend:start": "npm start --prefix backend",
+    "test:gesture-static": "node test/static-recognizer.test.js && node test/gesture-vocabulary-consistency.test.js && node test/gesture-vocabulary-matching.test.js && node test/gesture-translation.test.js && node test/gesture-api.test.js",
+    "test:gesture-dynamic": "node test/dynamic-recognizer.test.js",
+    "test:api-response": "node test/api-response.test.js && node test/dashboard-stats.test.js",
+    "test:auth-validation": "node test/auth-validation.test.js"
+  },
+  "dependencies": {
+    "framer-motion": "^11.3.0",
+    "lucide-react": "^0.428.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.4.1",
+    "recharts": "^2.12.7",
+    "zustand": "^4.5.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
+    "vite": "^5.3.5"
+  }
+}
